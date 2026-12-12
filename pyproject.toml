@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ctfl"
+version = "1.0.0"
+description = "Contextual targeting feedback loop (AtomicAds take-home)"
+requires-python = ">=3.10"
+dependencies = ["pandas", "numpy", "scikit-learn", "scipy", "pyyaml", "matplotlib", "requests", "trafilatura", "beautifulsoup4", "lxml", "wordninja", "tabulate"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

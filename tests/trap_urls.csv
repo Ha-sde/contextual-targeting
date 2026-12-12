@@ -1,0 +1,38 @@
+url,expected,note
+zillow.com/homes/for_sale/austin-tx,relevant,listings
+realtor.com/realestateandhomes-search/denver_co,relevant,search results
+lennar.com/new-homes/texas/austin/floor-plans,relevant,new construction + floor plans
+bankrate.com/mortgages/current-mortgage-rates,relevant,mortgage
+housebeautiful.com/home-remodeling/kitchen/a1234567/kitchen-remodel-ideas,relevant,renovation
+bobvila.com/articles/backyard-landscaping-ideas,relevant,outdoor living
+nerdwallet.com/article/mortgages/how-much-down-payment-for-a-house,relevant,financing
+thespruce.com/small-living-room-decorating-ideas-1234567,relevant,decor
+dallasnews.com/business/real-estate/2026/11/05/dfw-home-prices-fall,relevant,local market news
+hgtv.com/design/rooms/living-rooms/modern-living-room-ideas,relevant,design
+forbes.com/advisor/mortgages/first-time-home-buyer-guide,relevant,first-time buyers
+zillow.com/learn/how-to-sell-your-house-fast,relevant,selling
+usnews.com/news/best-states/articles/best-places-to-live-in-the-us,relevant,relocation
+barndominiumlife.com/3-bedroom-barndominium-floor-plans,relevant,glued domain word + plans
+allrecipes.com/recipe/12345/homemade-apple-pie,not,recipe
+foodnetwork.com/recipes/slow-cooker-chicken-soup,not,recipe
+natashaskitchen.com/lemon-chicken-pasta,not,keyword trap: kitchen in domain
+preppykitchen.com/chocolate-cake,not,keyword trap: kitchen in domain
+espn.com/nfl/story/_/id/123456/home-field-advantage-playoff-race,not,trap: home
+si.com/mlb/home-run-derby-results,not,trap: home run
+cnn.com/politics/house-of-representatives-vote-budget,not,trap: house
+foxnews.com/politics/white-house-announces-new-tariffs,not,trap: white house
+weather.com/forecast/national/winter-storm-heads-east,not,weather
+ign.com/articles/gta-6-release-date-trailer-breakdown,not,gaming
+people.com/celebrity/taylor-swift-travis-kelce-new-home,not,celebrity home
+eonline.com/news/12345/kardashian-mansion-tour,not,celebrity home tour
+wirecutter.com/gift-guides/best-gifts-for-homeowners,not,gift guide
+buzzfeed.com/shopping/best-kitchen-gadgets-amazon,not,shopping roundup
+loopnet.com/commercial-real-estate/office-space-for-lease,not,commercial
+apartments.com/austin-tx/rentals,not,rentals only
+zillow.com/rentals/austin-tx,not,rentals only on a real-estate brand
+rightmove.co.uk/property-for-sale/london.html,not,non-US
+realtor.ca/real-estate/ontario/toronto,not,non-US
+dailymotion.com/video/x8bk2a1,not,opaque ID on a video site
+nypost.com/2026/11/12/news/man-arrested-after-home-invasion-in-queens,not,crime with home
+yahoo.com/finance/real-estate/articles/jpmorgan-bad-news-americans-waiting-181814434.html,review,truncated slug under a real-estate section
+nypost.com/2026/11/09/real-estate/inside-ceos-38m-mansion,review,celebrity-ish real-estate news

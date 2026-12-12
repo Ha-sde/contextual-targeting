@@ -1,0 +1,38 @@
+url,expected,note,score,pass,reason
+zillow.com/homes/for_sale/austin-tx,relevant,listings,94,True,"URL: +zillow, homes for sale; semantic~buying_selling"
+realtor.com/realestateandhomes-search/denver_co,relevant,search results,91,True,"URL: +realtor, real estate, home search; US place in URL; semantic~buying_selling"
+lennar.com/new-homes/texas/austin/floor-plans,relevant,new construction + floor plans,98,True,"URL: +lennar, new home, floor plan; US place in URL; semantic~new_construction"
+bankrate.com/mortgages/current-mortgage-rates,relevant,mortgage,99,True,"URL: +mortgage, mortgage rate, bankrate; semantic~mortgage"
+housebeautiful.com/home-remodeling/kitchen/a1234567/kitchen-remodel-ideas,relevant,renovation,99,True,"URL: +remodeling, kitchen remodel, remodel; semantic~home_design"
+bobvila.com/articles/backyard-landscaping-ideas,relevant,outdoor living,93,True,"URL: +landscaping, backyard; semantic~outdoor_living"
+nerdwallet.com/article/mortgages/how-much-down-payment-for-a-house,relevant,financing,96,True,"URL: +mortgage, down payment, house; semantic~buying_selling"
+thespruce.com/small-living-room-decorating-ideas-1234567,relevant,decor,92,True,"URL: +decorating idea, living room; semantic~home_design"
+dallasnews.com/business/real-estate/2026/11/05/dfw-home-prices-fall,relevant,local market news,88,True,"URL: +home price, real estate; semantic~market_news"
+hgtv.com/design/rooms/living-rooms/modern-living-room-ideas,relevant,design,89,True,"URL: +living room idea, living room, hgtv; semantic~home_design"
+forbes.com/advisor/mortgages/first-time-home-buyer-guide,relevant,first-time buyers,97,True,"URL: +mortgage, first time home; semantic~buying_selling"
+zillow.com/learn/how-to-sell-your-house-fast,relevant,selling,85,True,"URL: +zillow, house; semantic~buying_selling"
+usnews.com/news/best-states/articles/best-places-to-live-in-the-us,relevant,relocation,77,True,URL: +best places to live; -best; semantic~relocation
+barndominiumlife.com/3-bedroom-barndominium-floor-plans,relevant,glued domain word + plans,94,True,"URL: +floor plan, barndominium, bedroom; semantic~new_construction"
+allrecipes.com/recipe/12345/homemade-apple-pie,not,recipe,0,True,"URL: -recipe, allrecipe, pie; semantic~~food"
+foodnetwork.com/recipes/slow-cooker-chicken-soup,not,recipe,0,True,"URL: -recipe, foodnetwork, slow cooker; semantic~~food"
+natashaskitchen.com/lemon-chicken-pasta,not,keyword trap: kitchen in domain,0,True,"URL: -chicken, pasta, kitchen; semantic~~food"
+preppykitchen.com/chocolate-cake,not,keyword trap: kitchen in domain,0,True,"URL: -cake, chocolate, kitchen; semantic~~food"
+espn.com/nfl/story/_/id/123456/home-field-advantage-playoff-race,not,trap: home,0,True,"URL: +home; -nfl, espn, playoff; semantic~~sports"
+si.com/mlb/home-run-derby-results,not,trap: home run,0,True,"URL: -mlb, home run; semantic~~sports"
+cnn.com/politics/house-of-representatives-vote-budget,not,trap: house,0,True,"URL: -politic, house of representatives; semantic~~politics_crime"
+foxnews.com/politics/white-house-announces-new-tariffs,not,trap: white house,0,True,"URL: -politic, white house, tariff; semantic~~politics_crime"
+weather.com/forecast/national/winter-storm-heads-east,not,weather,0,True,"URL: -weather, forecast, storm; semantic~~weather"
+ign.com/articles/gta-6-release-date-trailer-breakdown,not,gaming,0,True,"URL: -gta, ign, trailer; semantic~~gaming"
+people.com/celebrity/taylor-swift-travis-kelce-new-home,not,celebrity home,2,True,"URL: +new home; -celebrity, taylor swift, people; semantic~new_construction"
+eonline.com/news/12345/kardashian-mansion-tour,not,celebrity home tour,1,True,URL: -kardashian; semantic~~celebrity
+wirecutter.com/gift-guides/best-gifts-for-homeowners,not,gift guide,0,True,"URL: +homeowner; -gift guide, gift, best; semantic~~gifts"
+buzzfeed.com/shopping/best-kitchen-gadgets-amazon,not,shopping roundup,1,True,"URL: +kitchen; -shopping, gadget, buzzfeed; semantic~~gifts"
+loopnet.com/commercial-real-estate/office-space-for-lease,not,commercial,0,True,"URL: -loopnet, commercial real estate, office space; semantic~~commercial_rentals"
+apartments.com/austin-tx/rentals,not,rentals only,0,True,"URL: -apartment, rental; semantic~~commercial_rentals"
+zillow.com/rentals/austin-tx,not,rentals only on a real-estate brand,12,True,URL: +zillow; -rental; semantic~~commercial_rentals
+rightmove.co.uk/property-for-sale/london.html,not,non-US,2,True,"URL: +for sale, property; non-US portal (rightmove.co.uk); semantic~buying_selling"
+realtor.ca/real-estate/ontario/toronto,not,non-US,7,True,"URL: +realtor, real estate; non-US portal (realtor.ca); semantic~buying_selling"
+dailymotion.com/video/x8bk2a1,not,opaque ID on a video site,4,True,URL: -dailymotion; semantic~~celebrity
+nypost.com/2026/11/12/news/man-arrested-after-home-invasion-in-queens,not,crime with home,2,True,URL: +home; -arrested; semantic~~politics_crime
+yahoo.com/finance/real-estate/articles/jpmorgan-bad-news-americans-waiting-181814434.html,review,truncated slug under a real-estate section,71,False,URL: +real estate; semantic~market_news
+nypost.com/2026/11/09/real-estate/inside-ceos-38m-mansion,review,celebrity-ish real-estate news,49,True,URL: +real estate; semantic~~commercial_rentals

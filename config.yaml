@@ -1,0 +1,59 @@
+# All tunable constants live here. Each one is documented in WRITEUP.md / README.md.
+paths:
+  data_dir: data
+  out_dir: outputs
+  cache_db: cache/crawl.sqlite
+  gold_labels: gold/gold_labels.csv
+  calibration: outputs/calibration.json
+
+policy:                    # business policy (assumptions, not facts from the brief)
+  p_star: 0.70             # bid iff P(relevant) > C/(V+C)  -> implied C/V = p*/(1-p*)
+  review_floor: 0.40       # below this = "not relevant"; between = "review"
+  value_relevant: 1.0      # V (units arbitrary)
+
+scoring:
+  prior_logit: -1.5        # base rate: most inventory is irrelevant (miss log is mostly off-topic)
+  gamma: 0.6               # diminishing returns on 2nd, 3rd... piece of evidence
+  neg_weight: 1.3          # negatives dominate: "recipes even on home sites"
+  domain_zone_mult: 0.7    # evidence found only in the domain name counts less
+  embedding_backend: auto  # auto | sbert | tfidf
+  # Fusion weights are hand-set per backend (NOT fitted on pseudo-labels).  The TF-IDF fallback was
+  # measured to separate classes weakly (z = max_pos_cos - max_neg_cos: +0.05 vs -0.13, sd ~0.1), so it
+  # gets a gentler slope and a lower weight than SBERT.   logit_emb = slope * z + bias
+  emb_profiles:
+    tfidf: {w_emb: 0.20, slope: 6.0,  bias: -0.5}
+    sbert: {w_emb: 0.35, slope: 10.0, bias: -1.0}
+  sbert_model: sentence-transformers/all-MiniLM-L6-v2
+  tau_content: 3.0         # precision weights when merging URL-view and content-view logits
+  tau_url: 1.0
+  geo_hard: -4.0           # strong evidence inventory is outside the US
+  geo_cctld: -3.0          # non-US ccTLD with no US cue
+  geo_cctld_with_us_cue: -0.5
+  geo_us_cue: 0.3
+  rental_buy_discount: 0.35
+
+crawl:
+  budget: 800              # max pages fetched
+  per_template_cap: 4      # URLs fetched per URL template (representatives, not proxies)
+  entropy_trigger: 0.80    # bits; crawl when H(p) above this
+  lowinfo_entropy: 0.50    # ...or when URL has <2 informative words AND H(p) above this
+  disagreement: 0.35       # ...or when lexical and semantic views differ by more than this
+  min_informative_tokens: 2
+  rps_per_domain: 1.0
+  timeout_s: 15
+  max_bytes: 2000000
+  user_agent: "AtomicAdsAssignmentBot/1.0 (+mailto:harshvardhanjadhav980@gmail.com; research take-home, honours robots.txt)"
+  scheme: "https://"
+  workers: 16
+  min_text_chars: 80
+  retry_transient: false
+
+aggregate:
+  lambda_add: 1.0          # fixed cost of a NEW entry (list upkeep), in sampled-count units
+  unseen_uplift: 0.25      # u: logs are top-URL samples; covering a node also captures unseen pages
+  wilson_z: 1.645          # one-sided 95%
+  site:    {min_urls: 12, wilson_lb: 0.80}
+  section: {min_urls: 7,  wilson_lb: 0.70}
+  shrink_kappa: 3.0        # empirical-Bayes pseudo-count (used for DISPLAY / tie-breaks only)
+  min_remove_sampled: 20   # ignore removals that waste less volume than this (sampled units)
+  max_page_adds: 400

@@ -1,0 +1,6 @@
+kept_entry,subsection,urls,sampled_count,mean_score,share_of_entry_volume,note
+realtor.com,realtor.com/international,73,1348,15,0.0084,irrelevant sub-section inside a kept entry; not split because splitting forfeits unseen relevant traffic
+realtor.com,realtor.com/news,48,1037,38,0.0064,irrelevant sub-section inside a kept entry; not split because splitting forfeits unseen relevant traffic
+realtor.com,realtor.com/apartments,43,827,30,0.0051,irrelevant sub-section inside a kept entry; not split because splitting forfeits unseen relevant traffic
+homesandgardens.com/decor,homesandgardens.com/decor/seasonal,8,180,37,0.0968,irrelevant sub-section inside a kept entry; not split because splitting forfeits unseen relevant traffic
+realtor.com,realtor.com/rentals,2,107,10,0.0007,irrelevant sub-section inside a kept entry; not split because splitting forfeits unseen relevant traffic
