@@ -1,4 +1,4 @@
-"""Invariants on the generated deliverables (run `make run` first; skipped if outputs are missing)."""
+"""Invariants on the generated deliverables (run `make run` first; skipped if not present)."""
 import pathlib, pandas as pd, pytest
 from ctfl.matching import TargetMatcher
 
