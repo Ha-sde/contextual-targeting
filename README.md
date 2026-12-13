@@ -14,7 +14,7 @@ pip install sentence-transformers
 make test            # 38 tests (matching rule, parser, stats, tree-cut, crawler vs. a local server, invariants)
 make run             # ~10 s: score -> route -> recommend -> outputs/  (uses crawl cache if present)
 ```
-Crawling (needs internet; **first put your real email in `crawl.user_agent` in `config.yaml`**):
+Crawling (needs internet; **Here I have put my email harshvardhanjadhav980@gmail.com , you can put your real email in `crawl.user_agent` in `config.yaml`**):
 ```bash
 make crawl           # fetches the routed pages politely, caches them in cache/crawl.sqlite, then re-runs everything
 make run             # re-run any time: cached pages are never fetched twice
